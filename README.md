@@ -14,7 +14,6 @@ It is designed to answer company-policy questions from retrieved knowledge, reta
 - Sends the retrieved policy context and recent conversation turns to Gemini for a grounded response.
 - Returns a conversation ID and assistant reply.
 - Includes separate intent classification, order-ID extraction, simulated order lookup, and support-routing modules for common customer-support cases.
-- Includes data-preparation scripts for loading, chunking, embedding, and indexing Gofig knowledge.
 
 ## System architecture
 
@@ -41,7 +40,7 @@ flowchart TB
 
 ## Support workflow modules
 
-The repository also contains a **separate workflow prototype** in `backend/support_workflow.py`. It is not currently invoked by the `/chat` endpoint.
+The uploaded project also contained a **separate workflow prototype** in `backend/support_workflow.py`. It is not currently invoked by the `/chat` endpoint.
 
 ```mermaid
 flowchart TD
@@ -74,8 +73,6 @@ The intent classifier, order extractor, conversation manager, and order lookup a
 │   ├── conversation_manager.py    # In-memory workflow conversation state
 │   ├── order_extractor.py         # GOF order-ID extraction
 │   ├── order_service.py           # Simulated order records
-│   ├── documents/                 # PDF reader utilities
-│   └── ...                        # Ingestion, chunking, embedding and validation scripts
 ├── docs/
 │   └── architecture.md
 ├── .env.example
@@ -126,7 +123,7 @@ Never commit `.env` or API keys.
 
 ### 4. Prepare the vector index
 
-The API expects a local ChromaDB database at `backend/chroma_db` with a collection named `refund_policy`. The repository includes document-processing scripts, but the vector database itself is intentionally not committed. Build or provision the collection before starting the API.
+The API expects a local ChromaDB database at `backend/chroma_db` with a collection named `refund_policy`. The supplied project archive contained local ingestion utilities, but those utilities and the generated vector database are not part of this initial curated GitHub commit. Build or provision the collection before starting the API.
 
 ### 5. Start the API
 
